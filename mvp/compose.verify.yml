@@ -1,0 +1,30 @@
+# Запуск: docker compose -p fitagg-check -f docker-compose.yml -f compose.verify.yml up -d --build
+# В этом проекте свои данные, брокер и порт. Сброс разрешён только в режиме испытаний.
+services:
+  db:
+    container_name: fitagg-check-db
+    ports: !reset []
+    volumes: !override
+      - check_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+  redis:
+    container_name: fitagg-check-redis
+    ports: !reset []
+  mosquitto:
+    container_name: fitagg-check-mosquitto
+    ports: !reset []
+    volumes: !override
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - check_mqtt:/mosquitto/data
+  backend:
+    container_name: fitagg-check-backend
+    ports: !reset []
+    environment:
+      VERIFICATION_MODE: "${VERIFICATION_MODE:-1}"
+  gateway:
+    container_name: fitagg-check-gateway
+    ports: !override
+      - "127.0.0.1:18080:80"
+volumes:
+  check_pgdata:
+  check_mqtt:

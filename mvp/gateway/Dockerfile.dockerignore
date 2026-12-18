@@ -1,0 +1,8 @@
+mvp/admin_web/node_modules
+mvp/mobile_app/node_modules
+mvp/.venv
+mvp/.tmp
+mvp/docs
+**/__pycache__
+**/*.pyc
+.git

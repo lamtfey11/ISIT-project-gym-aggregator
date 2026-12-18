@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #F7F5F2;
+  color: #1C1A18;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ant-card {
+  box-shadow: 0 4px 16px rgba(28, 26, 24, 0.04);
+}
+
+.dark-mode .ant-card {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.desk-verdict-banner {
+  border-radius: 18px;
+  padding: 24px 28px;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.desk-verdict-allowed {
+  background: linear-gradient(135deg, #E3F5EC 0%, #DDF49C 100%);
+  border-color: #2E7D5B;
+  color: #1C1A18;
+}
+
+.desk-verdict-denied {
+  background: linear-gradient(135deg, #FDECEB 0%, #FCE2DF 100%);
+  border-color: #C93B2B;
+  color: #6E1A12;
+}
+
+.desk-verdict-warn {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-color: #D97706;
+  color: #78350F;
+}
+
+.desk-verdict-idle {
+  background: rgba(122, 117, 110, 0.09);
+  border-color: rgba(122, 117, 110, 0.28);
+}
+
+.dark-mode .desk-verdict-allowed {
+  background: linear-gradient(135deg, #143326 0%, #1E4433 100%);
+  border-color: #4ADE80;
+  color: #F7F5F2;
+}
+
+.dark-mode .desk-verdict-denied {
+  background: linear-gradient(135deg, #3D1A18 0%, #58221F 100%);
+  border-color: #F87171;
+  color: #F7F5F2;
+}
+
+.dark-mode .desk-verdict-warn {
+  background: linear-gradient(135deg, #3B2910 0%, #523915 100%);
+  border-color: #FBBF24;
+  color: #F7F5F2;
+}
+
+.occupancy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.fitagg-leaflet-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.fitagg-map-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #1C1A18;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid #E6E2DC;
+  box-shadow: 0 3px 10px rgba(28, 26, 24, 0.16);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fitagg-map-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.fitagg-map-pin.is-selected {
+  background: #1C1A18;
+  color: #FFFFFF;
+  transform: scale(1.12);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(28, 26, 24, 0.34);
+}
+
+.fitagg-leaflet-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
