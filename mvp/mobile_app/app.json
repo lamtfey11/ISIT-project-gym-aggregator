@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Зал рядом",
+    "slug": "fitagg-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ru.fitagg.mobile"
+    },
+    "android": {
+      "package": "ru.fitagg.mobile"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font",
+      "expo-status-bar"
+    ]
+  }
+}
