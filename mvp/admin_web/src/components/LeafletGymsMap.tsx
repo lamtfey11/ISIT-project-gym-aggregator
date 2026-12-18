@@ -60,10 +60,11 @@ export function LeafletGymsMap({
       center: initialCenter,
       zoom: mode === "picker" ? 14 : 12,
       zoomControl: true,
-      attributionControl: false,
     });
 
+    map.attributionControl.setPrefix(false);
     const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
       maxZoom: 19,
     });
     const offlineLayer = createMoscowOfflineLayer(themeMode === "dark");

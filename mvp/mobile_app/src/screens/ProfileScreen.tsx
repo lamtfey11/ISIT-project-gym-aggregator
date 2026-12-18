@@ -151,7 +151,7 @@ export function ProfileScreen() {
         <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
           <Text style={{ color: theme.text, fontWeight: "700", fontSize: 16 }}>Вы не авторизованы</Text>
           <Text style={{ color: theme.textSecondary, fontSize: 13, marginTop: 4, marginBottom: 12 }}>
-            Войдите по номеру телефона, чтобы покупать абонементы и открывать пропуск.
+            Войдите по номеру телефона, чтобы покупать абонементы и управлять ими.
           </Text>
           <Pressable
             onPress={() => navigation.navigate("Auth")}
@@ -321,7 +321,7 @@ export function ProfileScreen() {
         </Pressable>
         {helpOpen && <Text style={{ color: theme.textSecondary, fontSize: 14, lineHeight: 21, marginTop: 10 }}>
           Выберите район вверху карты или нажмите на нужную точку. Откройте клуб, выберите тариф и подтвердите оплату.{"\\n"}
-          На входе откройте «Пропуск» и покажите QR-код администратору. Код обновляется каждую минуту.
+          На входе откройте «Пропуск» на телефоне и покажите QR-код администратору. Код обновляется каждую минуту.
         </Text>}
       </View>
 

@@ -86,9 +86,6 @@ function ensureLeafletWebAssets(): void {
       .fitagg-popup-btn:hover {
         opacity: 0.92;
       }
-      .leaflet-control-attribution {
-        display: none !important;
-      }
     `;
     document.head.appendChild(style);
   }
@@ -144,10 +141,11 @@ export function GymMapView({
       center: [userLat, userLon],
       zoom: 12,
       zoomControl: true,
-      attributionControl: false,
     });
 
+    map.attributionControl.setPrefix(false);
     const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
       maxZoom: 19,
     });
     const offlineLayer = createMoscowOfflineLayer(theme.mode === "dark");

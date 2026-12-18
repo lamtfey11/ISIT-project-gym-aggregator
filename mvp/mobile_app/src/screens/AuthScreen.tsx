@@ -229,7 +229,7 @@ export function AuthScreen() {
       <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
         <Text style={{ color: theme.text, fontWeight: "700", fontSize: 15 }}>Быстрый демо-вход</Text>
         <Text style={{ color: theme.textSecondary, fontSize: 12, marginTop: 4, marginBottom: 12 }}>
-          Войти под готовым клиентом (Алексей Смирнов) с активными абонементами для проверки QR-пропуска.
+          Войти под готовым клиентом (Алексей Смирнов) с активными абонементами.
         </Text>
         <Pressable
           disabled={session.loading}

@@ -2,6 +2,7 @@
  * Экран Ф3 «Оформление и оплата»: расчёт скидки (промокод), идемпотентный заказ и встроенный SDK оплаты (U-01, U-10).
  */
 
+import { useClientLayout } from "../navigation/useClientLayout";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -38,6 +39,7 @@ export function CheckoutScreen() {
   const route = useRoute<RouteProp<RootStackParamList, "Checkout">>();
   const { gymName, tariff } = route.params;
 
+  const { desktop } = useClientLayout();
   const dispatch = useMobDispatch();
   const themeMode = useMobSelector((s) => s.session.themeMode);
   const theme = themeMode === "dark" ? darkTheme : lightTheme;
@@ -129,7 +131,7 @@ export function CheckoutScreen() {
         routes: [
           {
             name: "MainTabs",
-            params: { screen: "PassTab" },
+            params: { screen: desktop ? "SubscriptionsTab" : "PassTab" },
           },
         ],
       });

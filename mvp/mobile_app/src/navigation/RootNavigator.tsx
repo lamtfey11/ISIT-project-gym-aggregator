@@ -1,7 +1,8 @@
 /** Компонент mob_ui_shell: корневой навигатор (нижнее меню + стек экранов Ф1–Ф4) и баннер push-уведомлений. */
 
+import { useClientLayout } from "./useClientLayout";
 import { useEffect } from "react";
-import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import {
   DarkTheme,
   DefaultTheme,
@@ -56,8 +57,7 @@ function DesktopTabs({ state, descriptors, navigation }: BottomTabBarProps) {
 }
 
 function MainTabs() {
-  const { width } = useWindowDimensions();
-  const desktop = Platform.OS === "web" && width >= 900;
+  const { width, desktop } = useClientLayout();
   const themeMode = useMobSelector((s) => s.session.themeMode);
   const theme = themeMode === "dark" ? darkTheme : lightTheme;
 
@@ -101,7 +101,7 @@ function MainTabs() {
       <Tab.Screen name="SearchTab" component={SearchScreen} options={{ title: "Поиск" }} />
       <Tab.Screen name="SubscriptionsTab" component={SubscriptionsScreen} options={{ title: "Абонементы" }} />
       <Tab.Screen name="FavoritesTab" component={FavoritesScreen} options={{ title: "Избранное" }} />
-      <Tab.Screen name="PassTab" component={PassScreen} options={{ title: "Пропуск" }} />
+      {!desktop && <Tab.Screen name="PassTab" component={PassScreen} options={{ title: "Пропуск" }} />}
       <Tab.Screen name="ProfileTab" component={ProfileScreen} options={{ title: "Профиль" }} />
     </Tab.Navigator>
   );
@@ -171,17 +171,16 @@ export function RootNavigator() {
           },
         };
 
+  const { desktop } = useClientLayout();
   const handleBannerPress = (kind: string) => {
     if (!navigationRef.isReady()) return;
     if (kind === "subscription" || kind === "access") {
-      navigationRef.navigate("MainTabs", { screen: "PassTab" });
+      navigationRef.navigate("MainTabs", { screen: desktop ? "SubscriptionsTab" : "PassTab" });
     } else {
       navigationRef.navigate("MainTabs", { screen: "ProfileTab" });
     }
   };
 
-  const { width } = useWindowDimensions();
-  const desktop = Platform.OS === "web" && width >= 900;
   const appShell = (
     <SafeAreaView style={[styles.appInner, { backgroundColor: theme.bg }]} edges={["top", "left", "right"]}>
       <PushBanner onOpenDestination={handleBannerPress} />

@@ -88,6 +88,52 @@ services:
       timeout: 5s
       retries: 10
 
+  # Необязательный локальный интерфейс для защиты, без пароля БД в профиле.
+  pgadmin:
+    profiles: ["tools"]
+    # dpage/pgadmin4 9.17
+    image: dpage/pgadmin4@sha256:2f4ce946ddf8360680d7eff4eaba1d91859eb6b4003e6623bad5c63a322c2f4d
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@fitagg.ru
+      PGADMIN_DEFAULT_PASSWORD: local-desktop
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
+    ports:
+      - "127.0.0.1:5051:80"
+    configs:
+      - source: pgadmin_servers
+        target: /pgadmin4/servers.json
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/misc/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+configs:
+  pgadmin_servers:
+    content: |
+      {
+        "Servers": {
+          "1": {
+            "Name": "Зал рядом",
+            "Group": "Servers",
+            "Host": "db",
+            "Port": 5432,
+            "MaintenanceDB": "${POSTGRES_DB:-fitagg}",
+            "Username": "${POSTGRES_USER:-fitagg}",
+            "SSLMode": "prefer"
+          }
+        }
+      }
+
 volumes:
+  pgadmin_data:
   pgdata:
   mosquitto_data:

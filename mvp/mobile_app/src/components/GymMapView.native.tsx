@@ -123,9 +123,6 @@ export function GymMapView({
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 13px;
     }
-    .leaflet-control-attribution {
-      display: none !important;
-    }
   </style>
 </head>
 <body>
@@ -147,8 +144,10 @@ export function GymMapView({
       var showUser = ${showUserLocation ? "true" : "false"};
       var showCircle = ${showRadiusCircle ? "true" : "false"};
 
-      var map = L.map("map", { center: [userLat, userLon], zoom: 12, attributionControl: false });
+      var map = L.map("map", { center: [userLat, userLon], zoom: 12 });
+      map.attributionControl.setPrefix(false);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
         maxZoom: 19
       }).addTo(map);
 

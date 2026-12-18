@@ -1,13 +1,12 @@
 /** Экран Ф1 «Поиск зала рядом» и Ф1б «Карта Москвы» в стиле Figma «Зал рядом». */
 
+import { useClientLayout } from "../navigation/useClientLayout";
 import { useEffect, useState } from "react";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons";
 import {
   ActivityIndicator,
-  Platform,
-  useWindowDimensions,
   Image,
   Pressable,
   RefreshControl,
@@ -66,8 +65,7 @@ export function SearchScreen() {
 
   const [viewMode, setViewMode] = useState<"list" | "map">("map");
   const focused = useIsFocused();
-  const { height, width } = useWindowDimensions();
-  const desktop = Platform.OS === "web" && width >= 900;
+  const { height, width, desktop } = useClientLayout();
   const [ready, setReady] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(false);

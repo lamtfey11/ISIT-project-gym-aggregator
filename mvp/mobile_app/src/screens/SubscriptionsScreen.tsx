@@ -1,5 +1,6 @@
 /** Экран «Мои абонементы и заказы»: доступ к QR-пропуску и подача обращения на возврат. */
 
+import { useClientLayout } from "../navigation/useClientLayout";
 import { useCallback, useEffect, useState } from "react";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
@@ -33,6 +34,7 @@ type SubsNavProp = CompositeNavigationProp<
 export function SubscriptionsScreen() {
   const navigation = useNavigation<SubsNavProp>();
   const isFocused = useIsFocused();
+  const { desktop } = useClientLayout();
   const dispatch = useMobDispatch();
 
   const token = useMobSelector((s) => s.session.token);
@@ -211,7 +213,7 @@ export function SubscriptionsScreen() {
                     {sub.visits_left === null ? "Безлимит" : `Осталось визитов: ${sub.visits_left}`}
                   </Text>
 
-                  {isActive && (
+                  {isActive && !desktop && (
                     <Pressable
                       onPress={() => openQrForSub(sub)}
                       style={[styles.qrBtn, { backgroundColor: theme.primary }]}
@@ -243,7 +245,7 @@ export function SubscriptionsScreen() {
                 </Text>
               </View>
               <Text style={{ color: theme.textSecondary, fontSize: 13, marginTop: 2 }}>{ord.tariff_title}</Text>
-              <View style={[styles.rowBetween, { marginTop: 8 }]}>
+              <View style={{ marginTop: 8, gap: 10 }}>
                 <Text style={{ color: theme.textSecondary, fontSize: 12 }}>
                   {formatDateTime(ord.created_at)} · Статус:{" "}
                   {ord.status === "paid"
@@ -255,9 +257,22 @@ export function SubscriptionsScreen() {
                         : "Ожидает"}
                 </Text>
                 {ord.status === "paid" && (
-                  <View style={{ flexDirection: "row", gap: 12 }}>
+                  <View style={[styles.orderActions, desktop && { flexDirection: "row", flexWrap: "wrap" }]}>
+                    <Pressable accessibilityRole="button" style={[styles.orderAction, { backgroundColor: theme.primary }]}
+                      onPress={() => {
+                        setTicketOrder(ord);
+                        setTicketSubject(`Вопрос по заказу: ${ord.tariff_title}`);
+                        setTicketMessage("");
+                        setTicketRefund(false);
+                        setTicketStatusMsg(null);
+                      }}
+                    >
+                      <Text style={{ color: theme.primaryText, fontWeight: "700", fontSize: 12 }}>
+                        Поддержка / возврат
+                      </Text>
+                    </Pressable>
                     {ord.provider_payment_id && (
-                      <Pressable
+                      <Pressable accessibilityRole="button" style={styles.orderAction}
                         onPress={async () => {
                           try {
                             const res = await mobApiClient.payments.simulateDuplicateWebhook(ord.provider_payment_id!);
@@ -272,19 +287,6 @@ export function SubscriptionsScreen() {
                         </Text>
                       </Pressable>
                     )}
-                    <Pressable
-                      onPress={() => {
-                        setTicketOrder(ord);
-                        setTicketSubject(`Вопрос по заказу: ${ord.tariff_title}`);
-                        setTicketMessage("");
-                        setTicketRefund(false);
-                        setTicketStatusMsg(null);
-                      }}
-                    >
-                      <Text style={{ color: theme.primary, fontWeight: "700", fontSize: 12 }}>
-                        Поддержка / возврат
-                      </Text>
-                    </Pressable>
                   </View>
                 )}
               </View>
@@ -395,6 +397,16 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     padding: 14,
+  },
+  orderActions: { gap: 4 },
+  orderAction: {
+    minHeight: 44,
+    maxWidth: "100%",
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 12,
   },
   rowBetween: {
     flexDirection: "row",
