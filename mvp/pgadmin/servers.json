@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Зал рядом",
+      "Group": "Servers",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "fitagg",
+      "Username": "fitagg",
+      "SSLMode": "prefer"
+    }
+  }
+}

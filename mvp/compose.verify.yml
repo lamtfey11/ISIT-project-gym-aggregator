@@ -25,6 +25,8 @@ services:
     container_name: fitagg-check-gateway
     ports: !override
       - "127.0.0.1:18080:80"
+  pgadmin:
+    profiles: ["verify-skip"]
 volumes:
   check_pgdata:
   check_mqtt:
