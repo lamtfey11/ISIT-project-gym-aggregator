@@ -1,9 +1,11 @@
-node_modules/
+/admin_web/node_modules/
+/mobile_app/node_modules/
+!mobile_app/dist/assets/node_modules/
+!mobile_app/dist/assets/node_modules/**
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 .expo/
 .tmp/
-.venv/
 verification_report.json
